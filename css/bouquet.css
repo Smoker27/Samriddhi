@@ -1,0 +1,28 @@
+/* bouquet.css — ivory / soft blush. Final state is the default; bloom/grow run "from" a start state. */
+#view-bouquet { background: radial-gradient(ellipse 80% 55% at 28% 8%, #fffaf2, #f7ece0 55%, #efdcd0 100%); color: #6a5648; overflow: hidden; }
+#view-bouquet::before { content: ""; position: absolute; inset: -20% -10% auto -10%; height: 90%; pointer-events: none; background: linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 240, .75) 46%, rgba(255, 255, 255, 0) 62%); opacity: .7; }
+
+.bouquet-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 6px 20px 120px; }
+.bouquet-stage { width: min(88vw, 430px); margin: 0 auto; filter: drop-shadow(0 18px 24px rgba(120, 84, 60, .18)); }
+.bouquet-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.bouquet-message { max-width: 31rem; margin: .4rem 0 0; text-align: center; font-size: clamp(1.1rem, 4.4vw, 1.4rem); line-height: 1.7; font-style: italic; color: #6a5143; transition: opacity 1.6s ease, transform 1.6s var(--ease); }
+.bouquet-message.is-hidden { opacity: 0; transform: translateY(12px); }
+
+/* sway */
+.b-sway { transform-origin: 200px 440px; animation: b-sway 7s ease-in-out infinite alternate; }
+.b-head { transform-box: fill-box; transform-origin: 50% 60%; animation: head-sway var(--hd) ease-in-out var(--hdl) infinite alternate; }
+.b-leaf { transform-box: fill-box; transform-origin: 50% 100%; animation: leaf-sway var(--ld) ease-in-out var(--ldl) infinite alternate; }
+
+/* stems grow, lilies bloom one by one */
+.b-stem { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.is-blooming .bouquet-stage { animation: rise 1.4s var(--ease) both; }
+.is-blooming .b-stem { animation: stem-grow 1.5s ease-out calc(var(--i) * .3s + .3s) both; }
+.bloom { transform-box: fill-box; transform-origin: 50% 50%; }
+.is-blooming .bloom { animation: bloom 1.9s cubic-bezier(.2, .85, .25, 1) calc(1s + var(--i) * .85s) both; }
+
+@keyframes b-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.3deg); } }
+@keyframes head-sway { from { transform: rotate(-2.6deg); } to { transform: rotate(2.8deg); } }
+@keyframes leaf-sway { from { transform: rotate(-3deg); } to { transform: rotate(3.4deg); } }
+@keyframes stem-grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bloom { from { opacity: 0; transform: scale(.06) rotate(-28deg); } 55% { opacity: 1; } to { opacity: 1; transform: none; } }

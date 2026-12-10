@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Placeholder artwork for Kithe Rehn Gaya">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#244b57"/><stop offset="1" stop-color="#a9d0c4"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<g fill="none" stroke="#f6fff9" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"><path d="M40 230 Q120 170 200 230 T360 230 T520 230 T600 230"/><path d="M0 300 Q90 240 180 300 T340 300 T500 300 T600 300"/><path d="M40 370 Q120 310 200 370 T360 370 T520 370"/></g>
+<text x="300" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fff" fill-opacity=".92">Kithe Rehn Gaya</text>
+<text x="24" y="34" font-family="sans-serif" font-size="13" fill="#fff" fill-opacity=".55">placeholder art - replace me</text>
+</svg>

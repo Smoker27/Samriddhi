@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Placeholder artwork for K.">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2433"/><stop offset="1" stop-color="#6b7394"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<rect x="170" y="90" width="260" height="340" rx="10" fill="none" stroke="#e7e9f5" stroke-opacity=".6" stroke-width="4"/><path d="M300 90V430M170 260H430" stroke="#e7e9f5" stroke-opacity=".4" stroke-width="3"/><circle cx="360" cy="170" r="22" fill="#f4efe0" fill-opacity=".9"/>
+<text x="300" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fff" fill-opacity=".92">K.</text>
+<text x="24" y="34" font-family="sans-serif" font-size="13" fill="#fff" fill-opacity=".55">placeholder art - replace me</text>
+</svg>

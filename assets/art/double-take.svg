@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Placeholder artwork for Double Take">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4a8a"/><stop offset="1" stop-color="#e7b4c8"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<circle cx="240" cy="270" r="130" fill="#fff" fill-opacity=".35"/><circle cx="360" cy="270" r="130" fill="#f6d2e0" fill-opacity=".45"/>
+<text x="300" y="530" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#fff" fill-opacity=".92">Double Take</text>
+<text x="24" y="34" font-family="sans-serif" font-size="13" fill="#fff" fill-opacity=".55">placeholder art - replace me</text>
+</svg>

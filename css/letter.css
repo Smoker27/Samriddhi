@@ -1,0 +1,51 @@
+/* letter.css — dark antique room, warm lamp, aged parchment.
+   Final state is the default; unfold + word-by-word writing run "from" a start state. */
+#view-letter { background:
+    radial-gradient(ellipse 70% 46% at 74% 6%, rgba(255, 190, 100, .34), transparent 62%),
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, .15) 0 2px, transparent 2px 8px, rgba(255, 200, 140, .03) 8px 10px),
+    linear-gradient(180deg, #1a100a, #2a1a10 45%, #1b110a);
+  color: #f0dcc0; overflow-x: hidden; }
+#view-letter::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0, 0, 0, .55) 100%); }
+
+.lamp { position: absolute; top: 0; right: max(2vw, 10px); width: min(32vw, 160px); z-index: 2; pointer-events: none; }
+.lamp svg { display: block; width: 100%; height: auto; }
+.lamp-glow { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 62% 46% at 78% 8%, rgba(255, 196, 110, .36), rgba(255, 170, 80, .1) 46%, transparent 72%); animation: flicker 7s ease-in-out infinite alternate; }
+@keyframes flicker { from { opacity: .88; } 50% { opacity: 1; } to { opacity: .93; } }
+
+.letter-nav { z-index: 6; color: #f0dcc0; }
+.letter-stage { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; padding: 70px 14px 120px; }
+.letter-area { display: grid; width: min(94vw, 640px); justify-items: center; }
+.letter-area > * { grid-area: 1 / 1; }
+
+/* folded letter resting on the desk */
+.letter-folded { width: min(84vw, 420px); aspect-ratio: 3 / 2; align-self: start; margin-top: 30px; position: relative; display: grid; place-items: center; transform: rotate(-1.4deg); border-radius: 4px 8px 6px 9px / 8px 5px 9px 6px; background: radial-gradient(ellipse at 30% 20%, #f1e0b8, #e3cd9a 70%, #cdb27a); box-shadow: 0 22px 34px rgba(0, 0, 0, .55), inset 0 0 40px rgba(120, 80, 30, .35); transition: opacity .5s ease, transform .6s var(--ease); }
+.letter-folded::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 32%, rgba(90, 60, 20, .22) 33%, transparent 35%, transparent 65%, rgba(90, 60, 20, .22) 66%, transparent 68%); }
+.letter-folded.is-away { opacity: 0; transform: rotate(-1.4deg) scale(.96); }
+.folded-label { position: relative; font-family: var(--script); font-size: clamp(1.8rem, 7vw, 2.4rem); color: #4a3220; }
+
+/* the sheet */
+.letter-sheet { position: relative; width: 100%; padding: clamp(28px, 7vw, 56px) clamp(22px, 7vw, 54px); color: #35220f; outline: none;
+  background: radial-gradient(ellipse at 28% 16%, #f3e3bc, #e6d0a0 66%, #d2b783);
+  border-radius: 5px 11px 7px 13px / 11px 6px 13px 7px;
+  box-shadow: 0 26px 46px rgba(0, 0, 0, .6), inset 0 0 70px rgba(130, 84, 30, .42), inset 0 0 4px rgba(90, 56, 20, .5); }
+.letter-sheet::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.letter-text { position: relative; }
+.l-salutation { margin: 0 0 1.1rem; font-family: var(--script); font-size: clamp(1.9rem, 7.5vw, 2.6rem); line-height: 1.2; color: #3b2410; }
+.letter-text p { margin: 0 0 1.15rem; font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Iowan Old Style", Georgia, serif; font-style: italic; font-size: clamp(1.1rem, 4vw, 1.3rem); line-height: 1.75; color: #34200e; }
+.l-closing { margin-top: 1.6rem !important; }
+.l-signature { margin: .2rem 0 0 !important; font-family: var(--script) !important; font-style: normal !important; font-size: clamp(1.8rem, 7vw, 2.4rem) !important; color: #3b2410 !important; }
+.w { display: inline-block; }
+
+.letter-sheet.is-open { animation: unfold 2s var(--ease) both; transform-origin: 50% 0; }
+.letter-sheet.is-writing:not(.is-written) .w { animation: ink .55s ease both; animation-delay: calc(1.7s + var(--w) * 38ms); }
+@keyframes unfold {
+  0% { transform: perspective(1100px) rotateX(72deg) scaleY(.3); opacity: 0; clip-path: inset(0 0 82% 0); }
+  35% { opacity: 1; clip-path: inset(0 0 52% 0); }
+  100% { transform: none; opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes ink { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+.btn-open { margin-top: 26px; background: linear-gradient(180deg, #e9cf98, #c9a057); color: #2b1a0a; box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 22px rgba(255, 190, 100, .25); }
+.skip-hint { margin: 16px 0 0; font: 500 .82rem var(--sans); color: rgba(240, 220, 192, .7); text-align: center; }
+.pen { display: block; width: min(76vw, 360px); height: auto; margin-top: 30px; transform: rotate(-3deg); filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .6)); }
